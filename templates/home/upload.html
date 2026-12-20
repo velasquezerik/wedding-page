@@ -1,8 +1,12 @@
 <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
      <p>
-        <label>Browse and select one or more files</label>&nbsp;&nbsp;
-        <input type="file" name="images" autocomplete="off" required multiple>
+        <label>Photos</label>&nbsp;&nbsp;
+        <input type="file" name="images" accept="image/*" autocomplete="off" multiple>
+    </p>
+    <p>
+        <label>Videos (MP4 or WebM, up to 100 MB per upload)</label>&nbsp;&nbsp;
+        <input type="file" name="videos" accept=".mp4,.webm" autocomplete="off" multiple>
     </p>
     <button type="submit">Upload</button>
   </form>
@@ -11,3 +15,10 @@
 {% for img in images %}
     <h3>Succesfully uploaded : {{img.id}}</h3>
     {% endfor %}
+
+{% for video in uploaded_videos %}
+    <h3>Successfully uploaded video: {{ video }}</h3>
+{% endfor %}
+{% for error in errors %}
+    <p><strong>{{ error }}</strong></p>
+{% endfor %}

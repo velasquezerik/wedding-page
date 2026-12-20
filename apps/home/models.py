@@ -1,8 +1,11 @@
 import uuid
 
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFill
+
+from .validators import validate_video_content
 
 
 # Create your models here.
@@ -19,3 +22,19 @@ class Photo(models.Model):
                                 processors=[ResizeToFill(800, 600)],
                                 format='JPEG', options={'quality': 60}
                                 )
+
+
+class Video(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    title = models.CharField(blank=True, max_length=200)
+    file = models.FileField(
+        upload_to='videos',
+        validators=[FileExtensionValidator(['mp4', 'webm']), validate_video_content],
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['uploaded_at', 'id']
+
+    def __str__(self):
+        return self.title or self.file.name

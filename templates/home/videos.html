@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heyzel&Erik Wedding | Videos</title>
+    <link href="{% static 'home/img/favicon.ico' %}" rel="icon">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Droid+Sans:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'home/css/gallery-clean.css' %}">
+</head>
+<body>
+
+<div class="container gallery-container">
+
+    <h1>Heyzel&Erik</h1>
+
+    <p class="page-description text-center">Our Wedding Videos &middot; <a href="{% url 'home:index' %}">Photos</a></p>
+
+    <div class="tz-gallery">
+        <div class="row">
+            {% for video in page_obj %}
+            <div class="col-sm-6">
+                <div class="thumbnail">
+                    <video controls preload="metadata" playsinline style="width: 100%;" src="{{ video.file.url }}"></video>
+                    <div class="caption">
+                        {% if video.title %}<h4>{{ video.title }}</h4>{% endif %}
+                        <a href="{% url 'home:download_video' video.id %}" class="btn btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <h2 class="text-center">No Videos</h2>
+            {% endfor %}
+        </div>
+
+        <div class="text-center">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">previous</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">next</a>{% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
